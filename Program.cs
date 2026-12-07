@@ -11,6 +11,7 @@ namespace DingTalkRobot {
     private static string m_TextMsg       = "";
     private static string m_MarkdownTitle = "";
     private static string m_MarkdownMsg   = "";
+    private static string m_MarkdownFile  = "";
     private static string m_Json          = "";
     private static string m_NReport       = "";
     private static string m_RobotName     = "";
@@ -46,6 +47,9 @@ namespace DingTalkRobot {
           case "-m":
             m_MarkdownMsg = args[++i];
             break;
+          case "-mf":
+            m_MarkdownFile = args[++i];
+            break;
           case "-mt":
             m_MarkdownTitle = args[++i];
             break;
@@ -63,6 +67,19 @@ namespace DingTalkRobot {
         }
         i++;
       }
+      if (m_MarkdownFile.Length > 0) {
+        if (!File.Exists(m_MarkdownFile))
+          throw new FileNotFoundException("Markdown file not found", m_MarkdownFile);
+        m_MarkdownMsg = EscapeJsonString(File.ReadAllText(m_MarkdownFile, Encoding.UTF8));
+        if (m_MarkdownTitle.Length == 0)
+          m_MarkdownTitle = Path.GetFileNameWithoutExtension(m_MarkdownFile);
+      } else if (m_MarkdownMsg.Length > 0 && File.Exists(m_MarkdownMsg)) {
+        string mdFile = m_MarkdownMsg;
+        m_MarkdownMsg = EscapeJsonString(File.ReadAllText(mdFile, Encoding.UTF8));
+        if (m_MarkdownTitle.Length == 0)
+          m_MarkdownTitle = Path.GetFileNameWithoutExtension(mdFile);
+      }
+
       if (m_WebHookURL.Length == 0) throw new Exception("WebHookUrl is required");
       if (m_SecretKey.Length == 0) throw new Exception("SecretKey is required");
       if (m_TextMsg.Length == 0 && m_MarkdownMsg.Length == 0 && m_Json.Length == 0 && m_NReport.Length == 0) 
@@ -225,6 +242,39 @@ namespace DingTalkRobot {
         char ch = input[i];
         if (ch == '<') { inTag = true; continue; } else if (inTag && ch == '>') { inTag = false; continue; }
         if (!inTag) sb.Append(ch);
+      }
+      return sb.ToString();
+    }
+
+    private static string EscapeJsonString(string input) {
+      StringBuilder sb = new StringBuilder(input.Length + 16);
+      for (int i = 0; i < input.Length; i++) {
+        char ch = input[i];
+        switch (ch) {
+          case '\\':
+            sb.Append("\\\\");
+            break;
+          case '"':
+            sb.Append("\\\"");
+            break;
+          case '\r':
+            if (i + 1 < input.Length && input[i + 1] == '\n') i++;
+            sb.Append("\\n");
+            break;
+          case '\n':
+            sb.Append("\\n");
+            break;
+          case '\t':
+            sb.Append("\\t");
+            break;
+          default:
+            if (ch < 0x20) {
+              sb.AppendFormat("\\u{0:x4}", (int)ch);
+            } else {
+              sb.Append(ch);
+            }
+            break;
+        }
       }
       return sb.ToString();
     }
