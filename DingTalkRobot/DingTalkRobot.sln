@@ -1,11 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.11.12402.416 oobstable
+VisualStudioVersion = 18.11.12402.416
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DingTalkRobot", "DingTalkRobot.csproj", "{B13E0A11-B562-43C3-B2E0-45610C49C7E7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitCommitStats", "GitCommitStats\GitCommitStats.csproj", "{ED5B3607-58B9-046B-C248-02604036B2FD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GitCommitStats", "..\GitCommitStats\GitCommitStats.csproj", "{D8F2A914-7B3E-4C6A-9E15-2C84B0A1F36D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +17,10 @@ Global
 		{B13E0A11-B562-43C3-B2E0-45610C49C7E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B13E0A11-B562-43C3-B2E0-45610C49C7E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B13E0A11-B562-43C3-B2E0-45610C49C7E7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{ED5B3607-58B9-046B-C248-02604036B2FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ED5B3607-58B9-046B-C248-02604036B2FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ED5B3607-58B9-046B-C248-02604036B2FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{ED5B3607-58B9-046B-C248-02604036B2FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8F2A914-7B3E-4C6A-9E15-2C84B0A1F36D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8F2A914-7B3E-4C6A-9E15-2C84B0A1F36D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8F2A914-7B3E-4C6A-9E15-2C84B0A1F36D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8F2A914-7B3E-4C6A-9E15-2C84B0A1F36D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
