@@ -192,7 +192,7 @@ namespace GitCommitStats
 
         private static string BuildMarkdownTable(List<DevStats> rows)
         {
-            string[] headers = new string[] { "Developer", "Commits", "Files", "Additions", "Deletions" };
+            string[] headers = new string[] { "Name", "Rev.", "Files", "Add", "Del" };
             List<string[]> dataRows = new List<string[]>(rows.Count);
 
             long totalCommits = 0;
@@ -210,7 +210,7 @@ namespace GitCommitStats
 
                 dataRows.Add(new string[]
                 {
-                    EscapeMarkdown(r.Developer),
+                    (i + 1) + ". " + EscapeMarkdown(ShortName(r.Developer)),
                     r.Commits.ToString("N0", CultureInfo.InvariantCulture),
                     r.Files.ToString("N0", CultureInfo.InvariantCulture),
                     r.Additions.ToString("N0", CultureInfo.InvariantCulture),
@@ -262,7 +262,7 @@ namespace GitCommitStats
             {
                 sb.AppendLine(FormatRow(dataRows[i], widths));
             }
-            sb.AppendLine(FormatRow(totalRow, widths));
+            // sb.AppendLine(FormatRow(totalRow, widths));
             return sb.ToString();
         }
 
@@ -280,6 +280,11 @@ namespace GitCommitStats
         private static string EscapeMarkdown(string text)
         {
             return text.Replace("|", "\\|").Replace("\r", " ").Replace("\n", " ");
+        }
+        private static string ShortName(string name) {
+          int idx = name.IndexOf(' ');
+          if (idx > 0) return name.Substring(0, idx);
+          return name;
         }
 
         private static string FormatGitTimestamp(DateTime dt)
