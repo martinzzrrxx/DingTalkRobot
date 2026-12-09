@@ -183,7 +183,9 @@ namespace GitCommitStats
 
         private static int CompareDevStats(DevStats x, DevStats y)
         {
-            int cmp = y.Commits.CompareTo(x.Commits);
+            int cmp = (y.Additions + y.Deletions).CompareTo(x.Additions + x.Deletions);
+            if (cmp != 0) return cmp;
+            cmp = y.Commits.CompareTo(x.Commits);
             if (cmp != 0) return cmp;
             cmp = y.Additions.CompareTo(x.Additions);
             if (cmp != 0) return cmp;
